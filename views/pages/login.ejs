@@ -1,0 +1,33 @@
+<section class="login-page">
+  <div class="login-intro">
+    <p class="eyebrow">Model Institute of Technology</p>
+    <h1>Attendance,<br>made clear.</h1>
+    <p class="login-intro-copy">A single campus portal for class registers, attendance history, and student services.</p>
+    <div class="login-highlights">
+      <div><span>01</span><strong>Role-based access</strong></div>
+      <div><span>02</span><strong>Class attendance records</strong></div>
+      <div><span>03</span><strong>Student attendance summaries</strong></div>
+    </div>
+    <p class="login-motto">A College Inspiring Innovative Intelligence</p>
+  </div>
+  <section class="login-card">
+    <p class="eyebrow">Student &amp; faculty services</p>
+    <h2>Sign in to your account</h2>
+    <p class="muted">Use your college portal username or email.</p>
+    <% if (error) { %><div class="alert alert-error" role="alert"><%= error %></div><% } %>
+    <form method="post" action="/login" class="stack-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="username">Username or email</label>
+      <input id="username" name="username" autocomplete="username" required value="<%= username || '' %>" placeholder="Enter your username or email">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+      <button class="button button-primary button-wide" type="submit">Sign in to portal</button>
+    </form>
+    <div class="login-help">
+      <strong>Project demo accounts</strong>
+      <span>Admin: admin / AdminDemo123!</span>
+      <span>Teacher: teacher1 / TeacherDemo123!</span>
+      <span>Student: student1 / StudentDemo123!</span>
+    </div>
+  </section>
+</section>

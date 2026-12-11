@@ -1,0 +1,21 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Administration</p>
+    <h1>Good day, <%= currentUser.name %></h1>
+    <p class="muted">Manage people and class sections from one place.</p>
+  </div>
+</section>
+<section class="metric-grid">
+  <article class="metric-card"><span>Active students</span><strong><%= metrics.students %></strong><a href="/admin/students">View students</a></article>
+  <article class="metric-card"><span>Active teachers</span><strong><%= metrics.teachers %></strong><a href="/admin/teachers">View teachers</a></article>
+  <article class="metric-card"><span>Classes &amp; sections</span><strong><%= metrics.classes %></strong><a href="/admin/classes">Manage classes</a></article>
+  <article class="metric-card"><span>Recorded sessions</span><strong><%= metrics.sessions %></strong><span class="metric-footnote">Across all classes</span></article>
+</section>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Quick links</h2><p>Common administration tasks</p></div></div>
+  <div class="quick-links">
+    <a class="quick-link" href="/admin/students"><span class="quick-icon">01</span><span><strong>Student management</strong><small>Add or update student details</small></span><b>→</b></a>
+    <a class="quick-link" href="/admin/teachers"><span class="quick-icon">02</span><span><strong>Teacher management</strong><small>Maintain teacher accounts</small></span><b>→</b></a>
+    <a class="quick-link" href="/admin/classes"><span class="quick-icon">03</span><span><strong>Classes &amp; sections</strong><small>Organize enrolled students</small></span><b>→</b></a>
+  </div>
+</section>

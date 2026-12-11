@@ -1,0 +1,16 @@
+<section class="page-heading"><p class="eyebrow">Attendance</p><h1>Attendance reports</h1><p class="muted">Choose a class and an inclusive date range to review attendance totals.</p></section>
+<% if (error) { %><div class="alert alert-error" role="alert"><%= error %></div><% } %>
+<form class="panel filter-panel" method="get" action="/teacher/reports">
+  <div class="field"><label for="classId">Class / section</label><select name="classId" id="classId" required><option value="">Select a class</option><% classes.forEach((item) => { %><option value="<%= item.id %>" <%= classId === item.id ? 'selected' : '' %>><%= item.className %> / Section <%= item.section %></option><% }) %></select></div>
+  <div class="field"><label for="startDate">Start date</label><input type="date" name="startDate" id="startDate" required value="<%= startDate %>"></div>
+  <div class="field"><label for="endDate">End date</label><input type="date" name="endDate" id="endDate" required value="<%= endDate %>"></div>
+  <button class="button button-primary" type="submit">Generate report</button>
+</form>
+<% if (report) { %>
+  <section class="panel report-panel">
+    <div class="panel-heading"><div><h2><%= report.classLabel %></h2><p><%= startDate %> through <%= endDate %> · <%= report.sessions.length %> recorded session<%= report.sessions.length === 1 ? '' : 's' %></p></div></div>
+    <% if (report.rows.length) { %><div class="table-wrap"><table><thead><tr><th>Student ID</th><th>Student name</th><th>Present</th><th>Absent</th><th>Percentage</th></tr></thead><tbody>
+      <% report.rows.forEach((row) => { %><tr><td class="table-id"><%= row.idLabel %></td><td><%= row.name %></td><td><%= row.present %></td><td><%= row.absent %></td><td><strong><%= row.percentage %>%</strong></td></tr><% }) %>
+    </tbody></table></div><% } else { %><p class="empty-state">No attendance records were found for this class and date range.</p><% } %>
+  </section>
+<% } %>

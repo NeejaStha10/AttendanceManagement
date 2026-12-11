@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" compressed="false">
+  <diagram id="page-0" name="Use Case Diagram">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="880" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" value="" vertex="1" parent="1" style="html=1;fontFamily=Arial;fontColor=#111111;strokeColor=#222222;strokeWidth=1.5;fillColor=#ffffff;rounded=0;fillColor=none;connectable=0;">
+          <mxGeometry x="195" y="20" width="910" height="830" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="College Attendance Management System" vertex="1" parent="1" style="html=1;fontFamily=Arial;fontColor=#111111;strokeColor=#222222;strokeWidth=1.5;fillColor=#ffffff;shape=text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=26;fontStyle=1;">
+          <mxGeometry x="215" y="27" width="870" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" value="Admin" vertex="1" parent="1" style="html=1;fontFamily=Arial;fontColor=#111111;strokeColor=#222222;strokeWidth=1.5;fillColor=#ffffff;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fontSize=18;fontStyle=1;">
+          <mxGeometry x="70" y="320" width="55" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher" value="Teacher" vertex="1" parent="1" style="html=1;fontFamily=Arial;fontColor=#111111;strokeColor=#222222;strokeWidth=1.5;fillColor=#ffffff;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fontSize=18;fontStyle=1;">
+          <mxGeometry x="1170" y="375" width="55" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="student" value="Student" vertex="1" parent="1" style="html=1;fontFamily=Arial;fontColor=#111111;strokeColor=#222222;strokeWidth=1.5;fillColor=#ffffff;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fontSize=18;fontStyle=1;">
+          <mxGeometry x="70" y="650" width="55" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="uc0" value="User Login" vertex="1" parent="1" style="html=1;fontFamily=Arial;fontColor=#111111;strokeColor=#222222;strokeWidth=1.5;fillColor=#ffffff;ellipse;fontSize=20;whiteSpace=wrap;">
+          <mxGeometry x="490" y="93" width="320" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="uc1" value="Student Management" vertex="1" parent="1" style="html=1;fontFamily=Arial;fontColor=#111111;strokeColor=#222222;strokeWidth=1.5;fillColor=#ffffff;ellipse;fontSize=20;whiteSpace=wrap;">
+          <mxGeometry x="270" y="213" width="320" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="uc2" value="Teacher Management" vertex="1" parent="1" style="html=1;fontFamily=Arial;fontColor=#111111;strokeColor=#222222;strokeWidth=1.5;fillColor=#ffffff;ellipse;fontSize=20;whiteSpace=wrap;">
+          <mxGeometry x="270" y="318" width="320" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="uc3" value="Class Management" vertex="1" parent="1" style="html=1;fontFamily=Arial;fontColor=#111111;strokeColor=#222222;strokeWidth=1.5;fillColor=#ffffff;ellipse;fontSize=20;whiteSpace=wrap;">
+          <mxGeometry x="270" y="423" width="320" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="uc4" value="Attendance Marking" vertex="1" parent="1" style="html=1;fontFamily=Arial;fontColor=#111111;strokeColor=#222222;strokeWidth=1.5;fillColor=#ffffff;ellipse;fontSize=20;whiteSpace=wrap;">
+          <mxGeometry x="720" y="213" width="320" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="uc5" value="Edit Attendance" vertex="1" parent="1" style="html=1;fontFamily=Arial;fontColor=#111111;strokeColor=#222222;strokeWidth=1.5;fillColor=#ffffff;ellipse;fontSize=20;whiteSpace=wrap;">
+          <mxGeometry x="720" y="318" width="320" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="uc6" value="View Attendance" vertex="1" parent="1" style="html=1;fontFamily=Arial;fontColor=#111111;strokeColor=#222222;strokeWidth=1.5;fillColor=#ffffff;ellipse;fontSize=20;whiteSpace=wrap;">
+          <mxGeometry x="270" y="608" width="320" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="uc7" value="Attendance Percentage" vertex="1" parent="1" style="html=1;fontFamily=Arial;fontColor=#111111;strokeColor=#222222;strokeWidth=1.5;fillColor=#ffffff;ellipse;fontSize=20;whiteSpace=wrap;">
+          <mxGeometry x="270" y="713" width="320" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="uc8" value="Attendance Reports" vertex="1" parent="1" style="html=1;fontFamily=Arial;fontColor=#111111;strokeColor=#222222;strokeWidth=1.5;fillColor=#ffffff;ellipse;fontSize=20;whiteSpace=wrap;">
+          <mxGeometry x="720" y="423" width="320" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="uc9" value="Search Students" vertex="1" parent="1" style="html=1;fontFamily=Arial;fontColor=#111111;strokeColor=#222222;strokeWidth=1.5;fillColor=#ffffff;ellipse;fontSize=20;whiteSpace=wrap;">
+          <mxGeometry x="720" y="528" width="320" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" edge="1" parent="1" style="html=1;edgeStyle=none;strokeColor=#222222;strokeWidth=1.5;endArrow=none;startArrow=none;" source="admin" target="uc1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" edge="1" parent="1" style="html=1;edgeStyle=none;strokeColor=#222222;strokeWidth=1.5;endArrow=none;startArrow=none;" source="admin" target="uc2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" edge="1" parent="1" style="html=1;edgeStyle=none;strokeColor=#222222;strokeWidth=1.5;endArrow=none;startArrow=none;" source="admin" target="uc3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" edge="1" parent="1" style="html=1;edgeStyle=none;strokeColor=#222222;strokeWidth=1.5;endArrow=none;startArrow=none;" source="teacher" target="uc4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" edge="1" parent="1" style="html=1;edgeStyle=none;strokeColor=#222222;strokeWidth=1.5;endArrow=none;startArrow=none;" source="teacher" target="uc5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" edge="1" parent="1" style="html=1;edgeStyle=none;strokeColor=#222222;strokeWidth=1.5;endArrow=none;startArrow=none;" source="teacher" target="uc8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" edge="1" parent="1" style="html=1;edgeStyle=none;strokeColor=#222222;strokeWidth=1.5;endArrow=none;startArrow=none;" source="teacher" target="uc9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" edge="1" parent="1" style="html=1;edgeStyle=none;strokeColor=#222222;strokeWidth=1.5;endArrow=none;startArrow=none;" source="student" target="uc6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" edge="1" parent="1" style="html=1;edgeStyle=none;strokeColor=#222222;strokeWidth=1.5;endArrow=none;startArrow=none;" source="student" target="uc7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" edge="1" parent="1" style="html=1;edgeStyle=none;strokeColor=#222222;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" source="admin" target="uc0">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="97.5" y="125" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="" edge="1" parent="1" style="html=1;edgeStyle=none;strokeColor=#222222;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=0.5;exitY=0;entryX=1;entryY=0.5;" source="teacher" target="uc0">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1197.5" y="125" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="" edge="1" parent="1" style="html=1;edgeStyle=none;strokeColor=#222222;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" source="student" target="uc0">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="97.5" y="620" />
+              <mxPoint x="160" y="620" />
+              <mxPoint x="160" y="85" />
+              <mxPoint x="650" y="85" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

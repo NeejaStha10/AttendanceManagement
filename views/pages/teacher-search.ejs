@@ -1,0 +1,15 @@
+<section class="page-heading"><p class="eyebrow">People</p><h1>Search students</h1><p class="muted">Search by part of a student's name or student ID.</p></section>
+<% if (error) { %><div class="alert alert-error" role="alert"><%= error %></div><% } %>
+<form class="panel search-panel" method="get" action="/teacher/search">
+  <label class="visually-hidden" for="q">Student name or ID</label>
+  <input id="q" name="q" value="<%= query %>" placeholder="For example, Asha Rai or S101" autocomplete="off">
+  <button class="button button-primary" type="submit">Search</button>
+</form>
+<% if (hasQuery && query && students.length) { %>
+  <section class="panel">
+    <div class="panel-heading"><div><h2>Search results</h2><p><%= students.length %> matching student<%= students.length === 1 ? '' : 's' %></p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Student ID</th><th>Name</th><th>Class / section</th></tr></thead><tbody>
+      <% students.forEach((student) => { %><tr><td class="table-id"><%= student.studentId %></td><td><%= student.name %></td><td><%= student.classLabel %></td></tr><% }) %>
+    </tbody></table></div>
+  </section>
+<% } else if (hasQuery && query && !error) { %><div class="empty-state panel">No students matched “<%= query %>”. Check the spelling or ID and try again.</div><% } %>

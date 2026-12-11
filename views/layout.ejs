@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | MIT Attendance Portal</title>
+  <link rel="stylesheet" href="/public/styles.css">
+  <script src="/public/app.js" defer></script>
+</head>
+<body class="<%= currentUser ? 'app-shell' : 'login-shell' %>">
+  <%- include('partials/institution-header') %>
+  <% if (currentUser) { %>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <p class="nav-caption"><%= roleName %> workspace</p>
+        <nav aria-label="Main navigation">
+          <% if (currentUser.role === 'admin') { %>
+            <a href="/admin" class="<%= title === 'Admin dashboard' ? 'active' : '' %>">Overview</a>
+            <a href="/admin/students" class="<%= title.includes('student') || title.includes('Student') ? 'active' : '' %>">Students</a>
+            <a href="/admin/teachers" class="<%= title.includes('teacher') || title.includes('Teacher') ? 'active' : '' %>">Teachers</a>
+            <a href="/admin/classes" class="<%= title.includes('Class') || title.includes('class') ? 'active' : '' %>">Classes &amp; sections</a>
+          <% } else if (currentUser.role === 'teacher') { %>
+            <a href="/teacher" class="<%= title === 'Teacher dashboard' ? 'active' : '' %>">Overview</a>
+            <a href="/teacher/attendance">Mark attendance</a>
+            <a href="/teacher/attendance/edit">Edit attendance</a>
+            <a href="/teacher/reports">Reports</a>
+            <a href="/teacher/search">Find a student</a>
+          <% } else { %>
+            <a href="/student" class="<%= title === 'Student dashboard' ? 'active' : '' %>">Overview</a>
+            <a href="/student/attendance">My attendance</a>
+          <% } %>
+        </nav>
+        <div class="sidebar-note">Your campus attendance tools, in one place.</div>
+      </aside>
+      <div class="main-shell">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Attendance Portal</span><span class="breadcrumb-separator">/</span><strong><%= title %></strong></div>
+          <span class="topbar-context"><%= roleName %> access</span>
+        </header>
+        <main class="content">
+          <%- include(content) %>
+        </main>
+        <footer class="footer">Model Institute of Technology <span>·</span> Local academic project portal</footer>
+      </div>
+    </div>
+  <% } else { %>
+    <main class="login-frame">
+      <%- include(content) %>
+    </main>
+    <footer class="public-footer">Model Institute of Technology <span>·</span> Student &amp; faculty attendance services</footer>
+  <% } %>
+</body>
+</html>

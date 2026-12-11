@@ -1,0 +1,20 @@
+<section class="page-heading page-heading-row">
+  <div><p class="eyebrow">People</p><h1>Student management</h1><p class="muted">Add students and keep class enrolments current.</p></div>
+  <a class="button button-primary" href="/admin/students/new">+ Add student</a>
+</section>
+<% if (notice) { %><div class="alert alert-success"><%= notice %></div><% } %>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Active students</h2><p><%= students.length %> student record<%= students.length === 1 ? '' : 's' %></p></div></div>
+  <% if (students.length) { %>
+    <div class="table-wrap"><table><thead><tr><th>Student ID</th><th>Name</th><th>Class / section</th><th>Login username</th><th>Actions</th></tr></thead>
+      <tbody><% students.forEach((student) => { %><tr>
+        <td class="table-id"><%= student.studentId %></td><td><%= student.name %></td><td><%= student.classLabel %></td><td><%= student.username || '' %></td>
+        <td class="actions"><a class="text-link" href="/admin/students/<%= student.id %>/edit">Edit</a>
+          <form method="post" action="/admin/students/<%= student.id %>/delete" class="inline-form" data-confirm="Remove this student from active lists? Attendance history will be kept.">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="text-button text-danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr><% }) %></tbody>
+    </table></div>
+  <% } else { %><p class="empty-state">No active students are in the system yet. Add the first student to begin.</p><% } %>
+</section>

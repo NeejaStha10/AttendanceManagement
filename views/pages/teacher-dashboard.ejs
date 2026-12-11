@@ -1,0 +1,21 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Teaching workspace</p>
+    <h1>Welcome, <%= currentUser.name %></h1>
+    <p class="muted">Record daily attendance, review results, and find students.</p>
+  </div>
+</section>
+<section class="metric-grid metric-grid-three">
+  <article class="metric-card"><span>Available classes</span><strong><%= metrics.classes %></strong><a href="/teacher/attendance">Mark attendance</a></article>
+  <article class="metric-card"><span>Active students</span><strong><%= metrics.students %></strong><a href="/teacher/search">Find a student</a></article>
+  <article class="metric-card"><span>Recorded sessions</span><strong><%= metrics.sessions %></strong><a href="/teacher/attendance/edit">Review attendance</a></article>
+</section>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Teaching tools</h2><p>Choose an action to get started</p></div></div>
+  <div class="tool-grid">
+    <a class="tool-card" href="/teacher/attendance"><span class="tool-symbol">✓</span><strong>Mark attendance</strong><small>Record each enrolled student's status.</small></a>
+    <a class="tool-card" href="/teacher/attendance/edit"><span class="tool-symbol">↻</span><strong>Edit a session</strong><small>Correct an existing attendance record.</small></a>
+    <a class="tool-card" href="/teacher/reports"><span class="tool-symbol">▤</span><strong>Attendance reports</strong><small>Review totals for a date range.</small></a>
+    <a class="tool-card" href="/teacher/search"><span class="tool-symbol">⌕</span><strong>Search students</strong><small>Look up a student by name or ID.</small></a>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+<section class="page-heading"><p class="eyebrow">Attendance</p><h1>Edit attendance</h1><p class="muted">Open a saved class session to review and correct statuses.</p></section>
+<% if (notice) { %><div class="alert alert-success"><%= notice %></div><% } %>
+<% if (error) { %><div class="alert alert-error" role="alert"><%= error %></div><% } %>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Saved attendance sessions</h2><p>Each class can have one session per date.</p></div></div>
+  <% if (sessions.length) { %><div class="table-wrap"><table><thead><tr><th>Date</th><th>Class / section</th><th>Students recorded</th><th>Action</th></tr></thead><tbody>
+    <% sessions.forEach((item) => { %><tr><td><%= item.date %></td><td><%= item.classLabel %></td><td><%= item.recordCount %></td><td><a class="text-link" href="/teacher/attendance/edit?sessionId=<%= item.id %>">Open session</a></td></tr><% }) %>
+  </tbody></table></div><% } else { %><p class="empty-state">There are no saved attendance sessions to edit yet.</p><% } %>
+</section>
+<% if (selectedSession) { %>
+  <form class="panel spaced-panel" method="post" action="/teacher/attendance/<%= selectedSession.id %>/edit">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="panel-heading"><div><h2><%= selectedSession.date %> · Saved register</h2><p>Update statuses below and save your changes.</p></div></div>
+    <div class="table-wrap"><table class="attendance-table"><thead><tr><th>Student ID</th><th>Name</th><th>Attendance status</th></tr></thead><tbody>
+      <% selectedRecords.forEach((record) => { %><tr>
+        <td class="table-id"><%= record.student ? record.student.studentId : 'Removed student' %></td><td><%= record.student ? record.student.name : 'Removed student (historical record)' %></td>
+        <td><div class="radio-group">
+          <label class="radio-option present-option"><input type="radio" name="status[<%= record.id %>]" value="Present" required <%= record.status === 'Present' ? 'checked' : '' %>><span>Present</span></label>
+          <label class="radio-option absent-option"><input type="radio" name="status[<%= record.id %>]" value="Absent" required <%= record.status === 'Absent' ? 'checked' : '' %>><span>Absent</span></label>
+        </div></td>
+      </tr><% }) %>
+    </tbody></table></div>
+    <div class="form-actions"><a class="button button-secondary" href="/teacher/attendance/edit">Close session</a><button class="button button-primary" type="submit">Save changes</button></div>
+  </form>
+<% } %>

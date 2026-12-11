@@ -1,0 +1,31 @@
+<section class="page-heading"><p class="eyebrow">Attendance</p><h1>Mark attendance</h1><p class="muted">Select a class and date to load the currently enrolled students.</p></section>
+<% if (notice) { %><div class="alert alert-success"><%= notice %></div><% } %>
+<% if (error || selectionError) { %><div class="alert alert-error" role="alert"><%= error || selectionError %></div><% } %>
+<form class="panel filter-panel" method="get" action="/teacher/attendance">
+  <div class="field"><label for="classId">Class / section</label><select id="classId" name="classId" required><option value="">Select a class</option><% classes.forEach((item) => { %><option value="<%= item.id %>" <%= classId === item.id ? 'selected' : '' %>><%= item.className %> / Section <%= item.section %></option><% }) %></select></div>
+  <div class="field"><label for="date">Attendance date</label><input id="date" name="date" type="date" required value="<%= date %>"></div>
+  <button class="button button-secondary" type="submit">Load students</button>
+</form>
+<% if (duplicateSession) { %>
+  <div class="alert alert-warning">Attendance is already recorded for this class and date. To avoid duplicate sessions, <a href="/teacher/attendance/edit?sessionId=<%= duplicateSession.id %>">open the saved session to edit it</a>.</div>
+<% } else if (students.length) { %>
+  <form class="panel" method="post" action="/teacher/attendance">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="classId" value="<%= classId %>">
+    <input type="hidden" name="date" value="<%= date %>">
+    <div class="panel-heading"><div><h2>Student register</h2><p><%= students.length %> enrolled student<%= students.length === 1 ? '' : 's' %> · <%= date %></p></div><span class="status-hint">Mark everyone before saving</span></div>
+    <div class="table-wrap"><table class="attendance-table"><thead><tr><th>Student ID</th><th>Name</th><th>Attendance status</th></tr></thead><tbody>
+      <% students.forEach((student) => { const selectedStatus = statuses && statuses[student.id]; %>
+        <tr><td class="table-id"><%= student.studentId %></td><td><%= student.name %></td><td>
+          <div class="radio-group">
+            <label class="radio-option present-option"><input type="radio" name="status[<%= student.id %>]" value="Present" required <%= selectedStatus === 'Present' ? 'checked' : '' %>><span>Present</span></label>
+            <label class="radio-option absent-option"><input type="radio" name="status[<%= student.id %>]" value="Absent" required <%= selectedStatus === 'Absent' ? 'checked' : '' %>><span>Absent</span></label>
+          </div>
+        </td></tr>
+      <% }) %>
+    </tbody></table></div>
+    <div class="form-actions"><a class="button button-secondary" href="/teacher">Cancel</a><button class="button button-primary" type="submit">Save attendance</button></div>
+  </form>
+<% } else if (!error && !selectionError && !classId && !date) { %>
+  <section class="panel empty-state">Choose a class and date above to load its student register.</section>
+<% } %>

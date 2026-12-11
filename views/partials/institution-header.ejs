@@ -1,0 +1,38 @@
+<header class="institution-header">
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <span>Model Institute of Technology <span class="utility-separator">|</span> Kamaladi, Kathmandu</span>
+      <div class="utility-contacts">
+        <a href="tel:015901393">01-5901393</a>
+        <a href="mailto:info@mitnepal.edu.np">info@mitnepal.edu.np</a>
+      </div>
+    </div>
+  </div>
+  <div class="masthead">
+    <a class="college-brand" href="<%= currentUser ? '/dashboard' : '/login' %>">
+      <img src="/public/images/mit-logo.png" alt="Model Institute of Technology">
+      <span class="masthead-divider" aria-hidden="true"></span>
+      <span class="portal-brand">
+        <small>STUDENT &amp; FACULTY SERVICES</small>
+        <strong>Attendance Portal</strong>
+        <span>A College Inspiring Innovative Intelligence</span>
+      </span>
+    </a>
+    <% if (currentUser) { %>
+      <div class="account-tools">
+        <span class="avatar"><%= currentUser.name.slice(0, 1).toUpperCase() %></span>
+        <span class="account-name"><strong><%= currentUser.name %></strong><small><%= roleName %></small></span>
+        <form method="post" action="/logout" class="inline-form">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit" class="button button-outline button-small">Sign out</button>
+        </form>
+      </div>
+    <% } else { %>
+      <a class="button button-outline sign-in-link" href="/login">Portal sign in</a>
+    <% } %>
+  </div>
+  <div class="portal-ribbon">
+    <span>COLLEGE ATTENDANCE MANAGEMENT SYSTEM</span>
+    <% if (currentUser) { %><span class="ribbon-role"><%= roleName %> workspace</span><% } else { %><span class="ribbon-role">Campus attendance services</span><% } %>
+  </div>
+</header>

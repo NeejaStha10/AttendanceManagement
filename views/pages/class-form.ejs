@@ -1,0 +1,8 @@
+<section class="page-heading"><p class="eyebrow">Academic setup / Classes</p><h1><%= isEdit ? 'Edit class and section' : 'Add class and section' %></h1><p class="muted">For example, enter BIT and A for BIT / Section A.</p></section>
+<% if (error) { %><div class="alert alert-error" role="alert"><%= error %></div><% } %>
+<form class="panel form-panel narrow-panel" method="post" action="<%= isEdit ? '/admin/classes/' + classSection.id + '/edit' : '/admin/classes' %>">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="field"><label for="className">Class name <span>*</span></label><input id="className" name="className" required value="<%= classSection.className || '' %>" placeholder="e.g. BIT"></div>
+  <div class="field"><label for="section">Section <span>*</span></label><input id="section" name="section" required value="<%= classSection.section || '' %>" placeholder="e.g. A"></div>
+  <div class="form-actions"><a class="button button-secondary" href="/admin/classes">Cancel</a><button class="button button-primary" type="submit"><%= isEdit ? 'Save changes' : 'Create class' %></button></div>
+</form>

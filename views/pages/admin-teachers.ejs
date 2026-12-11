@@ -1,0 +1,14 @@
+<section class="page-heading page-heading-row">
+  <div><p class="eyebrow">People</p><h1>Teacher management</h1><p class="muted">Maintain teacher details and their linked login accounts.</p></div>
+  <a class="button button-primary" href="/admin/teachers/new">+ Add teacher</a>
+</section>
+<% if (notice) { %><div class="alert alert-success"><%= notice %></div><% } %>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Active teachers</h2><p><%= teachers.length %> teacher record<%= teachers.length === 1 ? '' : 's' %></p></div></div>
+  <% if (teachers.length) { %><div class="table-wrap"><table><thead><tr><th>Teacher ID</th><th>Name</th><th>Username</th><th>Email</th><th>Actions</th></tr></thead><tbody>
+    <% teachers.forEach((teacher) => { %><tr><td class="table-id"><%= teacher.teacherId %></td><td><%= teacher.name %></td><td><%= teacher.account ? teacher.account.username : '' %></td><td><%= teacher.account ? teacher.account.email : '' %></td>
+      <td class="actions"><a class="text-link" href="/admin/teachers/<%= teacher.id %>/edit">Edit</a>
+        <form method="post" action="/admin/teachers/<%= teacher.id %>/delete" class="inline-form" data-confirm="Remove this teacher from active lists? Previous attendance records will be kept."><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="text-button text-danger" type="submit">Remove</button></form>
+      </td></tr><% }) %>
+  </tbody></table></div><% } else { %><p class="empty-state">No active teachers are in the system yet.</p><% } %>
+</section>

@@ -1,0 +1,12 @@
+<section class="page-heading page-heading-row">
+  <div><p class="eyebrow">Academic setup</p><h1>Classes &amp; sections</h1><p class="muted">Organize students into available class sections.</p></div>
+  <a class="button button-primary" href="/admin/classes/new">+ Add class / section</a>
+</section>
+<% if (notice) { %><div class="alert alert-success"><%= notice %></div><% } %>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Available classes</h2><p>Class names and sections must be unique.</p></div></div>
+  <% if (classes.length) { %><div class="table-wrap"><table><thead><tr><th>Class</th><th>Section</th><th>Active students</th><th>Action</th></tr></thead><tbody>
+    <% classes.forEach((item) => { %><tr><td><strong><%= item.className %></strong></td><td><span class="pill"><%= item.section %></span></td><td><%= item.studentCount %></td><td><a class="text-link" href="/admin/classes/<%= item.id %>/edit">Edit</a></td></tr><% }) %>
+  </tbody></table></div><% } else { %><p class="empty-state">No classes or sections have been created.</p><% } %>
+</section>
+<p class="form-note standalone-note">Classes are not deletable in this prototype so enrolled students and attendance history remain consistent.</p>
